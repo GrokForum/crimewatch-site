@@ -27,6 +27,7 @@ including derived aggregates and extracts, that appear in those files
 still stay under the source's terms:
 
 - `README.md`
+- `changes/`
 - the project's editorial text and the arrangement and presentation in `index.html`, `404.html`, `daily-sweeps/`, `heat-map/`, `high-profile/`, `media-gap/` and `method/`
 
 ## Official and third-party material (not under this licence)
