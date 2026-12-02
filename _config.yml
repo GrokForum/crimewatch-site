@@ -1,3 +1,5 @@
 # CrimeWatch SA public draft site. Keep the repo README off the site.
 exclude:
   - README.md
+  - changes/
+  - STATUS.md
