@@ -1,23 +1,23 @@
 {
   "figures_as_of": "Jul\u2013Sep 2026",
   "last_updated": "6 December 2026 (SAST)",
-  "data_refreshed_sast": "2026-12-05T18:00:00+02:00",
+  "data_refreshed_sast": "2026-12-06T06:00:00+02:00",
   "data_cadence": "weekday-daily",
   "files": {
-    "404.html": "e15fb729ed070a3b7427b67008e949bc7d326fa9e09e98ce9bec2888f09c3a3e",
+    "404.html": "02222022778241db982265331c33b3acfcd712cb072aa43353fbf234aa35f183",
     "_config.yml": "962c48297a331d4e0481ed3dc71e08d608ec1b2cabf63bd4eabb17b176f43033",
     "assets/health-line.js": "13b0de885e0c6d225c07789da19987e960b9334fb62203344ffebf167d85c7e4",
     "assets/map-data.js": "ae9b53b6238d5ff27a6d6dc70f05065a18d706de5a3b4a2361a49be3f39c534a",
     "assets/map.js": "e0c5959db30bb1b8036862cfd51da81cfc9f5314895380f26f0813454974fd78",
     "assets/site.css": "a187d628f7a3fe990d713764e0dd324f0d24887d2dc0d7ad9141e0b3fbfbbba8",
-    "assets/sweeps-data.js": "ba4c5c944fd0da8cf27a5bda7cb562abe3cfc49223879b1a014ab56d6cd37067",
+    "assets/sweeps-data.js": "f243cd9b8835136061a724e8f9fc7a5e176e84466e416114e36324ddbf3632b4",
     "assets/sweeps.js": "99c2f23a83dafd49c01aca7d51edbb43bbbbd8efdb78711131846cc55dc6055b",
-    "daily-sweeps/index.html": "e9eb815df32fc2b123d245bcb4aece13c9ea8df094a609afb014716b1b3fad7d",
-    "heat-map/index.html": "303697e76762baab571771c324ae9512897c2b0ba8fc31123d03f32ae06349a3",
-    "high-profile/index.html": "a963388034b6c2a639f2761f9949e37bd0d6140a57792f37e0f34f2e52bc750f",
-    "index.html": "49cd18af9c545ee9400bfa8325beae41c74b4742537fd199f56cc37297b5500c",
-    "media-gap/index.html": "0d36abd6a3bc2305959d27563309388c7cf194a10d30f4a0335b668e34fe8525",
-    "method/index.html": "b47d10e8f7d06657f6ca9939b2414ebe089eec377b0bdac3371f0f477904b211",
+    "daily-sweeps/index.html": "968c938dab8bac1fc9c087316856ebe2bf6faf1ef145208b9eb534f530ca9c9c",
+    "heat-map/index.html": "198440d776d5cba9efa8b708b76dab0f42426d1f37441104cbf9b79176bec5cc",
+    "high-profile/index.html": "c065014de8a44e09e69cd7ed615f09b66eddc3c3e434e0ff33975a50f0a8e481",
+    "index.html": "6040d4edee17ad780224c4dfe54d2326fc2df6e07408ab90d5121f02777b803a",
+    "media-gap/index.html": "87e5d9ed1af4157cdd17872254c8c5c0f8026943d0f585ca093a8dceec2c2ff2",
+    "method/index.html": "5802f354337e05f4f3dcf94ab7d14f6a33e4e1a25c686c62abd35abe81b8032b",
     "robots.txt": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
   }
 }
