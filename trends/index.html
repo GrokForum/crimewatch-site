@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https://grokforum.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="/assets/site.css">
+<title>DRAFT · Category and quarterly trends · CrimeWatch SA</title>
+<script src="/assets/health-line.js" defer></script><script src="/assets/trends-data.js" defer></script><script src="/assets/trends.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="draft" role="note"><p><strong>DRAFT.</strong> Not yet published. Figures as of Jul–Sep 2026. Last updated 20 December 2026 (SAST). Official and civil-society figures are shown side by side and are never added together. Names and general locations already published by a cited outlet may appear with the source link and a fact label; children, home addresses and family members stay redacted, and organised-crime figures are not named.</p></div>
+<p class="health-line" id="data-health" role="status" data-refreshed="2026-12-20T05:55:00+02:00" data-cadence="weekday-daily" data-due-hour="18" data-grace-hours="0"><span class="health-line-label">Data last refreshed</span> <time datetime="2026-12-20T05:55:00+02:00">20 December 2026, 05:55 SAST</time>. Expected every weekday. <span class="health-line-stale-note">This is past the expected refresh.</span></p>
+<header><p class="brand"><a href="/">CrimeWatch SA</a></p>
+<nav aria-label="Site"><ul><li><a href="/">Home</a></li><li><a href="/heat-map/">Heat map</a></li><li><a href="/trends/" aria-current="page">Trends</a></li><li><a href="/stations/">Stations</a></li><li><a href="/high-profile/">High-profile crimes</a></li><li><a href="/media-gap/">Media vs official</a></li><li><a href="/daily-sweeps/">Daily sweeps</a></li><li><a href="/method/">Method and sources</a></li></ul></nav></header>
+<main id="main">
+<h1>Category and quarterly trends</h1>
+<p class="freshness">SAPS quarterly release last checked 3 December 2026 (SAST).</p>
+<p>Official SAPS recorded crime counts across all 44 categories at national, provincial and police-district levels (Jul–Sep 2025 vs Jul–Sep 2026). <span class="label label-proven" data-label="Proven">Proven</span> <span class="src">Source: <a href="https://www.saps.gov.za/services/downloads/2026/2026-2027_-_2nd_Quarter_WEB.xlsx" rel="noopener noreferrer">SAPS, Q2 2026/27 workbook (RAW Data sheet)</a>; <a href="https://www.saps.gov.za/services/downloads/2026/2026-2027_-_2nd_Quarter_WEB.pdf" rel="noopener noreferrer">SAPS, Police Recorded Crime Statistics, Q2 2026/27 (Jul–Sep 2026), PDF</a></span></p>
+<p class="note">Shows the two verified official quarterly periods in the ingested SAPS Q2 2026/27 workbook (Jul–Sep 2025 and Jul–Sep 2026). Future official quarterly releases slot into the same period series once ingested. Rates per 100,000 are arithmetic from official SAPS counts and the official SAPS 2021-series provincial population figures (national denominator: 63,743,004); district population denominators are not published in this release.</p>
+<div id="trends-app">
+<div class="trend-tools" hidden>
+<div class="field"><label for="trend-view">Geography level</label>
+<select id="trend-view">
+<option value="national">National (all categories)</option>
+<option value="province">By province (one category)</option>
+<option value="district">By police district (one category)</option>
+</select></div>
+<div class="field" id="trend-scope-wrap"><label for="trend-scope">Category scope</label>
+<select id="trend-scope">
+<option value="all">All 44 official categories</option>
+<option value="summary">Headline &amp; summary groups</option>
+</select></div>
+<div class="field" id="trend-cat-wrap" hidden><label for="trend-cat">Crime category</label>
+<select id="trend-cat"></select></div>
+<div class="field" id="trend-prov-wrap" hidden><label for="trend-prov">Province</label>
+<select id="trend-prov"><option value="">All provinces</option></select></div>
+<div class="field"><label for="trend-sort">Sort by</label>
+<select id="trend-sort">
+<option value="q26_desc">Jul–Sep 2026 (highest)</option>
+<option value="q25_desc">Jul–Sep 2025 (highest)</option>
+<option value="diff_desc">Count change (largest rise)</option>
+<option value="diff_asc">Count change (largest fall)</option>
+<option value="pct_desc">% change (highest)</option>
+<option value="rate_desc">Per 100,000 (derived, highest)</option>
+<option value="name">Name (A–Z)</option>
+</select></div>
+<div class="field"><label for="trend-filter">Filter</label>
+<input type="search" id="trend-filter" placeholder="e.g. Murder or Gauteng"></div>
+</div>
+<p id="trend-status" class="note" aria-live="polite"></p>
+<div id="trends-output"></div>
+</div>
+<section id="trends-static">
+<h2>South Africa: all 44 official categories (Jul–Sep 2025 vs Jul–Sep 2026)</h2>
+<table><thead><tr><th>Crime category</th><th class="n">Jul–Sep 2025</th><th class="n">Jul–Sep 2026</th><th class="n">Count change</th><th class="n">% change</th><th class="n">Per 100,000 (derived)</th></tr></thead><tbody><tr><td>Murder</td><td class="n">5,794</td><td class="n">5,590</td><td class="n">-204</td><td class="n">-3.5%</td><td class="n">8.8</td></tr><tr><td>Attempted murder</td><td class="n">7,255</td><td class="n">7,470</td><td class="n">+215</td><td class="n">+3.0%</td><td class="n">11.7</td></tr><tr><td>Culpable homicide</td><td class="n">2,666</td><td class="n">2,368</td><td class="n">-298</td><td class="n">-11.2%</td><td class="n">3.7</td></tr><tr><td>Robbery with aggravating circumstances</td><td class="n">31,740</td><td class="n">28,511</td><td class="n">-3,229</td><td class="n">-10.2%</td><td class="n">44.7</td></tr><tr><td>Common robbery</td><td class="n">11,329</td><td class="n">10,486</td><td class="n">-843</td><td class="n">-7.4%</td><td class="n">16.5</td></tr><tr><td>Public violence</td><td class="n">268</td><td class="n">256</td><td class="n">-12</td><td class="n">-4.5%</td><td class="n">0.4</td></tr><tr><td>Rape</td><td class="n">10,154</td><td class="n">9,908</td><td class="n">-246</td><td class="n">-2.4%</td><td class="n">15.5</td></tr><tr><td>Sexual assault</td><td class="n">1,827</td><td class="n">1,824</td><td class="n">-3</td><td class="n">-0.2%</td><td class="n">2.9</td></tr><tr><td>Crimen injuria</td><td class="n">6,180</td><td class="n">6,443</td><td class="n">+263</td><td class="n">+4.3%</td><td class="n">10.1</td></tr><tr><td>Neglect and ill-treatment of children</td><td class="n">628</td><td class="n">629</td><td class="n">+1</td><td class="n">+0.2%</td><td class="n">1.0</td></tr><tr><td>Kidnapping</td><td class="n">4,772</td><td class="n">4,934</td><td class="n">+162</td><td class="n">+3.4%</td><td class="n">7.7</td></tr><tr><td>Abduction</td><td class="n">32</td><td class="n">25</td><td class="n">-7</td><td class="n">-21.9%</td><td class="n">0.0</td></tr><tr><td>Assault with the intent to inflict grievous bodily harm</td><td class="n">41,978</td><td class="n">41,919</td><td class="n">-59</td><td class="n">-0.1%</td><td class="n">65.8</td></tr><tr><td>Common assault</td><td class="n">45,053</td><td class="n">45,861</td><td class="n">+808</td><td class="n">+1.8%</td><td class="n">71.9</td></tr><tr><td>Burglary at non-residential premises</td><td class="n">10,752</td><td class="n">11,050</td><td class="n">+298</td><td class="n">+2.8%</td><td class="n">17.3</td></tr><tr><td>Burglary at residential premises</td><td class="n">31,224</td><td class="n">29,582</td><td class="n">-1,642</td><td class="n">-5.3%</td><td class="n">46.4</td></tr><tr><td>Stock-theft</td><td class="n">6,220</td><td class="n">5,606</td><td class="n">-614</td><td class="n">-9.9%</td><td class="n">8.8</td></tr><tr><td>Shoplifting</td><td class="n">10,263</td><td class="n">10,346</td><td class="n">+83</td><td class="n">+0.8%</td><td class="n">16.2</td></tr><tr><td>Theft of motor vehicle and motorcycle</td><td class="n">7,726</td><td class="n">7,046</td><td class="n">-680</td><td class="n">-8.8%</td><td class="n">11.1</td></tr><tr><td>Theft out of or from motor vehicle</td><td class="n">18,793</td><td class="n">18,154</td><td class="n">-639</td><td class="n">-3.4%</td><td class="n">28.5</td></tr><tr><td>All theft not mentioned elsewhere</td><td class="n">56,715</td><td class="n">58,847</td><td class="n">+2,132</td><td class="n">+3.8%</td><td class="n">92.3</td></tr><tr><td>Arson</td><td class="n">762</td><td class="n">698</td><td class="n">-64</td><td class="n">-8.4%</td><td class="n">1.1</td></tr><tr><td>Malicious damage to property</td><td class="n">25,921</td><td class="n">26,443</td><td class="n">+522</td><td class="n">+2.0%</td><td class="n">41.5</td></tr><tr><td>Commercial crime</td><td class="n">37,248</td><td class="n">37,478</td><td class="n">+230</td><td class="n">+0.6%</td><td class="n">58.8</td></tr><tr><td>Drug-related crime</td><td class="n">56,403</td><td class="n">61,011</td><td class="n">+4,608</td><td class="n">+8.2%</td><td class="n">95.7</td></tr><tr><td>Driving under the influence of alcohol or drugs</td><td class="n">20,442</td><td class="n">22,428</td><td class="n">+1,986</td><td class="n">+9.7%</td><td class="n">35.2</td></tr><tr><td>Illegal possession of firearms and ammunition</td><td class="n">4,339</td><td class="n">3,681</td><td class="n">-658</td><td class="n">-15.2%</td><td class="n">5.8</td></tr><tr><td>Carjacking</td><td class="n">4,778</td><td class="n">3,977</td><td class="n">-801</td><td class="n">-16.8%</td><td class="n">6.2</td></tr><tr><td>Truck hijacking</td><td class="n">420</td><td class="n">303</td><td class="n">-117</td><td class="n">-27.9%</td><td class="n">0.5</td></tr><tr><td>Robbery of cash in transit</td><td class="n">24</td><td class="n">36</td><td class="n">+12</td><td class="n">+50.0%</td><td class="n">0.1</td></tr><tr><td>Bank robbery</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0.0%</td><td class="n">0.0</td></tr><tr><td>Robbery at residential premises</td><td class="n">5,103</td><td class="n">4,745</td><td class="n">-358</td><td class="n">-7.0%</td><td class="n">7.4</td></tr><tr><td>Robbery at non-residential premises</td><td class="n">3,044</td><td class="n">2,827</td><td class="n">-217</td><td class="n">-7.1%</td><td class="n">4.4</td></tr><tr><td>Attempted sexual offences</td><td class="n">615</td><td class="n">530</td><td class="n">-85</td><td class="n">-13.8%</td><td class="n">0.8</td></tr><tr><td>Contact sexual offences</td><td class="n">191</td><td class="n">182</td><td class="n">-9</td><td class="n">-4.7%</td><td class="n">0.3</td></tr><tr><td>Sexual offences detected as a result of police action</td><td class="n">3,291</td><td class="n">3,489</td><td class="n">+198</td><td class="n">+6.0%</td><td class="n">5.5</td></tr><tr><td>Sexual offences</td><td class="n">12,787</td><td class="n">12,444</td><td class="n">-343</td><td class="n">-2.7%</td><td class="n">19.5</td></tr><tr><td>TRIO Crime</td><td class="n">12,925</td><td class="n">11,549</td><td class="n">-1,376</td><td class="n">-10.6%</td><td class="n">18.1</td></tr><tr><td>Contact crime (Crimes against the person)</td><td class="n">155,936</td><td class="n">152,281</td><td class="n">-3,655</td><td class="n">-2.3%</td><td class="n">238.9</td></tr><tr><td>Contact-related Crime</td><td class="n">26,683</td><td class="n">27,141</td><td class="n">+458</td><td class="n">+1.7%</td><td class="n">42.6</td></tr><tr><td>Property-related Crime</td><td class="n">74,715</td><td class="n">71,438</td><td class="n">-3,277</td><td class="n">-4.4%</td><td class="n">112.1</td></tr><tr><td>Other serious Crime</td><td class="n">104,226</td><td class="n">106,671</td><td class="n">+2,445</td><td class="n">+2.3%</td><td class="n">167.3</td></tr><tr><td>Crime detected as a result of police action</td><td class="n">84,475</td><td class="n">90,609</td><td class="n">+6,134</td><td class="n">+7.3%</td><td class="n">142.1</td></tr><tr><td>17 Community reported serious Crime</td><td class="n">361,560</td><td class="n">357,531</td><td class="n">-4,029</td><td class="n">-1.1%</td><td class="n">560.9</td></tr></tbody></table>
+</section>
+</main>
+<footer><p>Fact labels: Proven, Established, Alleged, Disputed, Not established (<a href="https://github.com/GrokForum/mediawatch-sa/blob/main/docs/METHODOLOGY.md" rel="noopener noreferrer">MediaWatch SA methodology</a>). Code, data and public issues: <a href="https://github.com/GrokForum/crimewatch-sa" rel="noopener noreferrer">GrokForum/crimewatch-sa</a>. Map boundaries made with Natural Earth.</p>
+<p>Privacy contact: <a href="mailto:privacy@grokforum.site">privacy@grokforum.site</a>.</p>
+<p class="disclaimer">We are not responsible for anything published by anyone else, including personal information.</p>
+<p><a href="https://watch.grokforum.site/" rel="noopener noreferrer">Part of the Watch network — watch.grokforum.site</a></p>
+<p>E&amp;OE. Findings are subject to the source data. Our methodology is published on the <a href="/method/">Method and sources</a> page. Report errors to <a href="mailto:privacy@grokforum.site">privacy@grokforum.site</a>; confirmed errors will be retracted.</p></footer>
+</body>
+</html>
