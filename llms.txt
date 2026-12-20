@@ -1,0 +1,28 @@
+# CrimeWatch SA
+
+> Daily crime-news editions and official SAPS crime statistics for South Africa, with civil-society counts shown separately and labelled.
+
+- Status: DRAFT (not indexed; robots.txt Disallow: /; noindex, nofollow)
+- Licence: Software: AGPL-3.0. Data and text: CC BY-SA 4.0. Closed or proprietary use requires a written agreement (see COMMERCIAL.md). Official and third-party source material remains under its own terms.
+- Contact: privacy@grokforum.site
+
+## Pages
+
+- [Home](https://crimewatch.grokforum.site/)
+- [Daily sweeps](https://crimewatch.grokforum.site/daily-sweeps/)
+- [Heat map](https://crimewatch.grokforum.site/heat-map/)
+- [High-profile crimes](https://crimewatch.grokforum.site/high-profile/)
+- [Media vs official](https://crimewatch.grokforum.site/media-gap/)
+- [Method and sources (includes the privacy rules)](https://crimewatch.grokforum.site/method/)
+- [Stations](https://crimewatch.grokforum.site/stations/)
+- [Trends](https://crimewatch.grokforum.site/trends/)
+- [Privacy rules](https://crimewatch.grokforum.site/method/): published on the Method and sources page; corrections and removal requests go to privacy@grokforum.site.
+- [Sitemap](https://crimewatch.grokforum.site/sitemap.xml)
+
+## Machine-readable data
+
+- [Dataset manifest](https://crimewatch.grokforum.site/manifest.json)
+- [SAPS station to municipality crosswalk](https://crimewatch.grokforum.site/data/sa_geo_saps_crosswalk.json)
+- [Geography key pin](https://crimewatch.grokforum.site/data/geo-ref.lock.json)
+- [Shared Watch dataset catalogue](https://watch.grokforum.site/data/index.json)
+- [Shared SA geography key manifest](https://watch.grokforum.site/data/v1/geo/manifest.json)
