@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIVACY = "one self-hosted script that only shows how fresh the page is; it makes no network calls and sets no cookies or storage; the date shows without it."
-ALLOWED_JS = ['assets/health-line.js', 'assets/map.js', 'assets/map-data.js', 'assets/sweeps.js', 'assets/sweeps-data.js']
+ALLOWED_JS = ['assets/health-line.js', 'assets/map.js', 'assets/map-data.js', 'assets/sweeps.js', 'assets/sweeps-data.js', 'assets/stations.js', 'assets/stations-data.js', 'assets/trends.js', 'assets/trends-data.js']
 HEALTH_SRC = '/assets/health-line.js'
 EXACT_ONE = False
 
