@@ -13,10 +13,10 @@
 - [Heat map](https://crimewatch.grokforum.site/heat-map/)
 - [High-profile crimes](https://crimewatch.grokforum.site/high-profile/)
 - [Media vs official](https://crimewatch.grokforum.site/media-gap/)
-- [Method and sources (includes the privacy rules)](https://crimewatch.grokforum.site/method/)
+- [Method and sources](https://crimewatch.grokforum.site/method/)
+- [Privacy notice](https://crimewatch.grokforum.site/privacy/)
 - [Stations](https://crimewatch.grokforum.site/stations/)
 - [Trends](https://crimewatch.grokforum.site/trends/)
-- [Privacy rules](https://crimewatch.grokforum.site/method/): published on the Method and sources page; corrections and removal requests go to privacy@grokforum.site.
 - [Sitemap](https://crimewatch.grokforum.site/sitemap.xml)
 
 ## Machine-readable data
