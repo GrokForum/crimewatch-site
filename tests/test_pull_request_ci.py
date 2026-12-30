@@ -73,7 +73,7 @@ def test_read_only_and_never_deploys():
 def test_build_and_tests():
     raw = workflow()
     previous = -1
-    for expected in ['Check that local-only files are absent', 'python-version: "3.13"', 'pytest==9.2.0', 'actions/jekyll-build-pages@', 'name: Check generated site', 'python -m pytest -q -p no:cacheprovider']:
+    for expected in ['Check that local-only files are absent', 'python-version: "3.13"', 'pytest==9.2.0', 'python -m pytest -q -p no:cacheprovider', 'actions/jekyll-build-pages@', 'name: Check generated site']:
         position = raw.find(expected)
         assert position > previous, expected
         previous = position

@@ -23,6 +23,8 @@ The workflow runs on every pull request to main, without a path filter, and can 
 
 GitHub Pages builds and publishes this repository directly from main; the repository has no deployment workflow file. The new workflow uses the same actions/jekyll-build-pages action to build the committed site, checks that every committed HTML page is generated with noindex, and runs the full test suite with Python 3.13 and pytest==9.2.0.
 
+The full test suite runs before the Jekyll build, because the existing script test scans the repository for JavaScript files and the build copies those files into the output directory.
+
 ## What stays
 
 Site content, data, existing workflows, publication settings and indexing are unchanged. All existing files in changes/ remain.
