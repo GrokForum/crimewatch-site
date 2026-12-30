@@ -1,4 +1,4 @@
-"""Limited-JS tests for the published health line (owner ruling, 6 Dec 2026)."""
+"""Limited-JS tests for the published health line."""
 from __future__ import annotations
 
 import hashlib
