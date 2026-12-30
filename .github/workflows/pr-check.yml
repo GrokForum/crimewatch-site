@@ -61,10 +61,28 @@ jobs:
           for name in changes tests .github; do
             test ! -e "_site/$name"
           done
-          total=$(find _site -type f -name '*.html' | wc -l)
-          tagged=$(grep -rl --include='*.html' '<meta name="robots" content="noindex, nofollow">' _site | wc -l)
-          echo "html=$total noindex=$tagged"
-          test "$total" -gt 0
-          test "$total" -eq "$tagged"
+          python - <<'PY'
+          from pathlib import Path
+
+          out = Path("_site")
+          source = {
+              p.as_posix()
+              for p in Path(".").rglob("*.html")
+              if p.is_file() and p.parts[0] not in (".git", "_site")
+          }
+          generated = {p.relative_to(out).as_posix() for p in out.rglob("*.html") if p.is_file()}
+          assert source, "No source HTML pages"
+          missing = source - generated
+          assert not missing, f"Missing generated pages: {sorted(missing)}"
+          # The existing commercial licence document is also rendered by Jekyll.
+          extra = generated - source
+          assert extra <= {"COMMERCIAL.html"}, f"Unexpected generated pages: {sorted(extra)}"
+          for name in sorted(source):
+              text = (out / name).read_text(encoding="utf-8")
+              assert '<meta name="robots" content="noindex, nofollow">' in text, name
+          print(f"Checked {len(source)} site pages for noindex.")
+          if extra:
+              print("Existing generated licence document: COMMERCIAL.html")
+          PY
       - name: Tests
         run: python -m pytest -q -p no:cacheprovider

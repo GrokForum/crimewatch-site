@@ -21,7 +21,7 @@ Find build, test and local-only-file problems before a change reaches main, and 
 
 The workflow runs on every pull request to main, without a path filter, and can be run manually. It starts with a fresh checkout and fails if environment files, local-only files, drafts-local/, private evidence or secrets/ are present. The job pr-check / build-and-test has a 20-minute timeout. A new run for the same pull request cancels the superseded run. Permissions are contents: read. The workflow does not deploy and uploads no artifacts.
 
-GitHub Pages builds and publishes this repository directly from main; the repository has no deployment workflow file. The new workflow uses the same actions/jekyll-build-pages action to build the committed site, checks the generated pages, and runs the full test suite with Python 3.13 and pytest==9.2.0.
+GitHub Pages builds and publishes this repository directly from main; the repository has no deployment workflow file. The new workflow uses the same actions/jekyll-build-pages action to build the committed site, checks that every committed HTML page is generated with noindex, and runs the full test suite with Python 3.13 and pytest==9.2.0.
 
 ## What stays
 
@@ -87,4 +87,4 @@ Revert the merge with a forward commit. If the required status check has already
 
 ## Seen, not touched
 
-A compiled Python cache file under tests/__pycache__/ is tracked; it is left unchanged.
+Jekyll also renders the existing COMMERCIAL.md as COMMERCIAL.html, which has no noindex meta tag; robots.txt still disallows all crawling. A compiled Python cache file under tests/__pycache__/ is tracked; it is left unchanged.
