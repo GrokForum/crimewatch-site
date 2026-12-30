@@ -4,3 +4,6 @@ exclude:
   - changes/
   - STATUS.md
   - tests/
+  - LICENSE
+  - LICENSE-DATA
+  - COMMERCIAL.md
