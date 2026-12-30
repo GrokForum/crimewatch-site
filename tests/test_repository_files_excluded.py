@@ -1,4 +1,6 @@
 """Licence and documentation files remain in the repository but are not served as website pages."""
+import hashlib
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,3 +37,9 @@ def test_repository_files_remain():
     for name in REPOSITORY_FILES:
         path = ROOT / name
         assert path.is_file() and path.stat().st_size > 0, name
+
+
+def test_manifest_matches_pages_configuration():
+    manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+    actual = hashlib.sha256((ROOT / "_config.yml").read_bytes()).hexdigest()
+    assert manifest["files"]["_config.yml"] == actual
