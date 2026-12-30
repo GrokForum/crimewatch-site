@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "SHA-256 of assets/station-keys.json, not a secret"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^(?:/tmp/rk-export-[^/]+/src/)?manifest\.json$''']
+regexTarget = "secret"
+regexes = ['''^3fdec30668a97f632b0ed630d662ea7e4a4f8193962d42a367a2cf68373e5f08$''']
