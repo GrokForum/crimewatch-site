@@ -34,7 +34,7 @@ jobs:
       - name: Check that local-only files are absent
         run: |
           set -euo pipefail
-          found=$(find . -path ./.git -prune -o '(' -iname '*.local.*' -o -iname '*.env' -o -iname '*.env.*' -o -iname 'drafts-local' -o -iname '*private-evidence*' -o -iname '*private_evidence*' -o -iname '*private evidence*' -o -iname 'secrets' ')' -print)
+          found=$(find . -path ./.git -prune -o '(' -iname '*.local.*' -o -iname '*.env' -o -iname '*.env.*' -o -iname 'drafts-local' -o -iname '*private-evidence*' -o -iname '*private_evidence*' -o -iname '*private evidence*' -o -iname 'secrets' -o '(' -iname '*.pem' ! '(' -path './ci/certs/saps-chain.pem' -type f ')' ')' -o -ipath './data/private' -o -ipath '*/data/private' ')' -print)
           if [ -n "$found" ]; then
             echo "Unexpected local-only files in the checkout:"
             echo "$found"
@@ -64,6 +64,9 @@ jobs:
             test ! -e "_site/$name"
           done
           python - <<'PY'
+          import hashlib
+          import json
+          import re
           from pathlib import Path
 
           out = Path("_site")
@@ -79,10 +82,34 @@ jobs:
           # The existing commercial licence document is also rendered by Jekyll.
           extra = generated - source
           assert extra <= {"COMMERCIAL.html"}, f"Unexpected generated pages: {sorted(extra)}"
+
+          def has_draft_banner(text):
+              text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+              return re.search(
+                  r'<div class="draft"(?:\s[^>]*)?>\s*<p><strong>DRAFT\.</strong>',
+                  text,
+              ) is not None
+
           for name in sorted(source):
               text = (out / name).read_text(encoding="utf-8")
               assert '<meta name="robots" content="noindex, nofollow">' in text, name
-          print(f"Checked {len(source)} site pages for noindex.")
+              for page in (Path(name), out / name):
+                  assert has_draft_banner(page.read_text(encoding="utf-8")), f"Missing DRAFT banner: {page.as_posix()}"
+          print(f"Checked {len(source)} site pages for noindex and the DRAFT banner.")
+
+          manifest = json.loads(Path("manifest.json").read_text(encoding="utf-8"))
+          hashes = manifest.get("files")
+          assert isinstance(hashes, dict) and hashes, "Manifest has no file hashes"
+          mismatch = []
+          for name, expected in sorted(hashes.items()):
+              path = Path(name)
+              assert not path.is_absolute() and ".." not in path.parts, f"Invalid manifest path: {name}"
+              if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                  mismatch.append(name)
+          assert not mismatch, f"Missing files or manifest hash mismatch: {mismatch}"
+          unlisted = source - set(hashes)
+          assert not unlisted, f"HTML pages missing from manifest: {sorted(unlisted)}"
+          print(f"Checked {len(hashes)} committed files against manifest.json.")
           if extra:
               print("Existing generated licence document: COMMERCIAL.html")
           PY

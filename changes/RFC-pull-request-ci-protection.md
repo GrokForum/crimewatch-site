@@ -12,9 +12,9 @@ Find build, test and local-only-file problems before a change reaches main, and 
 
 ## Files
 
-- .github/workflows/pr-check.yml: new workflow.
+- .github/workflows/pr-check.yml: new workflow, including the PEM and private-data checks; checks the DRAFT banner and manifest hashes.
 - .github/CODEOWNERS: assigns /.github/ to @GrokForum.
-- tests/test_pull_request_ci.py: tests the workflow and the local-only-file check.
+- tests/test_pull_request_ci.py: tests the workflow and the local-only-file check, including uppercase and mixed-case paths, the DRAFT banner and manifest hashes.
 - changes/RFC-pull-request-ci-protection.md: this record.
 
 ## Design
@@ -24,6 +24,14 @@ The workflow runs on every pull request to main, without a path filter, and can 
 GitHub Pages builds and publishes this repository directly from main; the repository has no deployment workflow file. The new workflow uses the same actions/jekyll-build-pages action to build the committed site, checks that every committed HTML page is generated with noindex, and runs the full test suite with Python 3.13 and pytest==9.2.0.
 
 The full test suite runs before the Jekyll build, because the existing script test scans the repository for JavaScript files and the build copies those files into the output directory.
+
+## Additional checks
+
+The local-only-file check also fails when a .pem file is present at any depth, regardless of letter case, or when data/private/ or its contents are present at the root or in a nested directory, also regardless of letter case. The only exception is the regular file at exactly ci/certs/saps-chain.pem, a public certificate chain. This repository tracks no PEM files.
+
+After the Jekyll build, the check verifies that every committed and generated HTML page contains the DRAFT banner. The existing commercial licence document, COMMERCIAL.html, remains the only exception. The check also compares the SHA-256 hash of each committed file listed in the files section of manifest.json with its recorded hash. It fails if a listed file is missing or differs, or if an HTML page is not listed. The site builder produces these hashes automatically. Repository and licence files that the manifest does not list are outside this hash comparison.
+
+The tests cover uppercase and mixed-case versions of every guarded pattern, the new patterns and the certificate exception. The commit before these additional checks was 73de121566e5c02dcdbb57b32ca224284f8da309; they can be undone by reverting the commit that adds them.
 
 ## What stays
 
